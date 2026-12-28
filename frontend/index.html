@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Resume & JD Match Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <div class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Built for Freshers in India</span>
+      </div>
+      <h1 id="title">AI Resume & JD Match Analyzer</h1>
+      <p id="intro">Upload your resume and get AI-powered analysis against job requirements.</p>
+
+      <ol class="steps" aria-label="How it works">
+        <li class="step">
+          <span class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 14 15 15"/></svg>
+          </span>
+          <span>Select Track</span>
+        </li>
+        <li class="step">
+          <span class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <span>Upload Resume</span>
+        </li>
+        <li class="step">
+          <span class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </span>
+          <span>AI Analysis</span>
+        </li>
+      </ol>
+    </header>
+
+    <form id="form" class="card">
+      <div class="card-head">
+        <h2>Your profile & resume</h2>
+        <p>Takes under a minute. Read directly in your browser.</p>
+      </div>
+
+      <div class="fields">
+        <label class="field">
+          <span class="field-label">Full name</span>
+          <input name="name" required maxlength="80" autocomplete="name" placeholder="e.g. Aarav Sharma">
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label class="field">
+            <span class="field-label">Phone</span>
+            <input name="phone" type="tel" required pattern="[6-9][0-9]{9}" title="10-digit mobile number" autocomplete="tel-national" placeholder="10-digit mobile">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Pass-out year</span>
+          <select name="passout_year" required>
+            <option value="">Choose</option>
+            <option>2025</option><option>2026</option><option>2027</option><option value="0">Other</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Internship track</span>
+          <select name="track" required>
+            <option value="">Choose your target role</option>
+            <option value="data_analytics">Data Analytics with AI</option>
+            <option value="fde">Forward Deployed Engineer</option>
+            <option value="full_stack">Python Full Stack</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Or paste custom job description</span>
+          <textarea name="job_description" rows="3" placeholder="Paste the full job description here... Example: Python, FastAPI, SQL, Machine Learning, AWS, Docker..."></textarea>
+        </label>
+
+        <label class="field field-file">
+          <span class="field-label">Resume <span class="field-hint">(PDF, up to 5 MB)</span></span>
+          <span class="dropzone">
+            <span class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </span>
+            <span class="dropzone-copy">Choose a text-based PDF resume</span>
+            <input name="resume" type="file" accept="application/pdf">
+          </span>
+        </label>
+      </div>
+
+      <div class="consent-box">
+        <label class="check"><input type="checkbox" name="consent">
+          <span>I agree to share my details and resume with the platform, and to be contacted about internships and training.</span></label>
+        </label>
+        <label class="check"><input type="checkbox" name="intern_interest">
+          <span>Consider me for internships.</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-primary">
+        <span>Get AI Analysis</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+
+      <p id="status" role="status"></p>
+    </form>
+
+    <section id="results" class="results" hidden>
+      <div class="results-head">
+        <h2>AI Analysis Results</h2>
+        <span class="results-sub">Based on your resume</span>
+      </div>
+      <div id="analysis" class="analysis-content"></div>
+      <div id="matches" class="matches-section" hidden>
+        <h3>Job Matches</h3>
+        <div id="job-list" class="job-list"></div>
+        <button id="download-btn" class="btn-secondary">Download Excel</button>
+      </div>
+    </section>
+
+    <footer class="footer">This app does not promise a job or an internship. AI analysis is for informational purposes only. To delete your data, email <a id="contact"></a>.</footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
